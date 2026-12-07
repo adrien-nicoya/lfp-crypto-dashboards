@@ -80,8 +80,7 @@ tr.hi td{background:#e6f0ff}
 <div class="kpi"><div class="k-lbl">Taux de closing</div><div class="k-val">{{CLOSING}}</div><div class="k-note">ventes / personnes en RDV</div></div>
 <div class="kpi hot"><div class="k-lbl">Cash par call</div><div class="k-val">{{CPC}}</div><div class="k-note">CA / personnes en RDV</div></div>
 <div class="kpi"><div class="k-lbl">Panier moyen</div><div class="k-val">{{PANIER}}</div><div class="k-note">CA / ventes</div></div></div>
-<div class="card" style="margin-top:16px"><h3>Sans vente · {{NSN}} personnes</h3><div class="tw"><table><tbody><tr><td>RDV passé, pas de vente</td><td>{{NSP}}</td></tr><tr><td>RDV annulé (aucun RDV actif)</td><td>{{NSA}}</td></tr><tr><td>RDV encore à venir</td><td>{{NSV}}</td></tr></tbody></table></div>
-<p class="note">Statut Calendly des personnes n'ayant pas acheté. L'export ne contient pas le résultat des calls (no show, perdu, follow up) : le pipeline encore ouvert n'est pas mesurable ici. {{CANCEL}} réservations ont été annulées au total, souvent pour être reprogrammées.</p></div></section>
+</section>
 
 <section><h2>6 · Répartition par produit</h2><div class="card"><div class="tw"><table><thead><tr><th>Offre</th><th>Prix</th><th>Ventes</th><th>% ventes</th><th>CA</th><th>% CA</th></tr></thead><tbody>{{PROD}}</tbody></table></div></div></section>
 
