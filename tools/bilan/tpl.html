@@ -52,26 +52,26 @@ tr.hi td{background:#e6f0ff}
 </div></header>
 <main class="wrap">
 <section><h2>Synthèse</h2><div class="kpis">{{SYN}}</div>
-<p class="note">Inscrits = fichier des inscrits dédoublonné par email ({{INS}} personnes). Les inscrits en one-click (base email Crypto &amp; Macros, liste Capital) n'y figurent pas : leurs RDV et ventes sont regroupés en « Hors liste (one-click) ». Les ventes « Ambassadeurs » ne sont pas incluses.</p></section>
+<p class="note">Inscrits = total définitif du challenge. Les inscrits en one-click (base Crypto &amp; Macros, liste Capital) ne figurent pas dans le fichier des inscrits : leurs RDV et ventes sont regroupés sur la ligne « One-click ». Les ventes « Ambassadeurs » ne sont pas incluses.</p></section>
 
 <div class="part">Partie 1<b>Audience</b></div>
 <section><h2>1 · Inscriptions par canal</h2><div class="card">{{INSBARS}}
-<p class="note">Liste Saturnin = page /nl (source « Liste Crypto » du fichier). « Autres / non tracké » = sources « Autres » et « Organique ».</p></div></section>
+<p class="note">Liste Saturnin = page /nl (source « Liste Crypto » du fichier). « Autres / non tracké » = sources « Autres » et « Organique ». One-click = écart entre le total définitif ({{INS}}) et le fichier des inscrits.</p></div></section>
 
 <section><h2>2 · Participation &amp; rétention par jour</h2><div class="card"><div class="tw"><table><thead><tr><th>Live</th><th>Pic spectateurs</th><th>Heure du pic</th><th>Pic / inscrits</th><th>Rétention vs veille</th></tr></thead><tbody>{{AUD}}</tbody></table></div>
-<p class="note">Pics issus des rapports post-live (YouTube). Pic / inscrits calculé sur les {{INS}} inscrits du fichier, hors one-click.</p></div></section>
+<p class="note">Pics issus des rapports post-live (YouTube). Pic / inscrits calculé sur les {{INS}} inscrits.</p></div></section>
 
 <section><h2>3 · Rendez-vous — taux de prise de RDV</h2><div class="two">
 <div class="card"><h3>Taux de prise de RDV</h3><div class="big">{{RDVPCT}}<small>{{P}} personnes / {{INS}} inscrits</small></div>
-<p class="note">Dont {{RDVINS}} inscrits au challenge et {{HLN}} personnes hors liste (one-click). Première réservation par personne : {{P1}} au J1, {{P2}} au J2, {{P3}} au J3, {{PAFTER}} après.</p></div>
+<p class="note">Dont {{RDVINS}} inscrits au challenge et {{HLN}} personnes en one-click (absentes du fichier des inscrits). Première réservation par personne : {{P1}} au J1, {{P2}} au J2, {{P3}} au J3, {{PAFTER}} après.</p></div>
 <div class="card"><h3>Réservations prises sur chaque live</h3><div class="tw"><table><thead><tr><th>Live</th><th>Journée</th><th>Soir</th><th>Total</th></tr></thead><tbody>{{RDVROWS}}</tbody></table></div>
 <p class="note">Toutes les réservations Calendly, annulations et doublons compris (même règle que les rapports post-live). Journée = 00h00 → 19h59, soir = 20h00 → 23h59. Quelques écarts possibles avec les rapports post-live : l'export a été retiré le 07/12.</p></div></div></section>
 
 <div class="part">Partie 2<b>Acquisition → vente</b></div>
 <section><h2>4 · Performance par canal d'acquisition</h2><div class="card"><div class="tw"><table><thead><tr><th>Canal</th><th>Inscrits</th><th>RDV</th><th>Taux RDV</th><th>Ventes</th><th>Closing</th><th>CA</th><th>Cash / call</th><th>Panier moyen</th></tr></thead><tbody>{{CTAB}}</tbody></table></div>
-<p class="note">Attribution : email du RDV ou de la vente rapproché de la liste des inscrits, puis téléphone en secours ({{BYPH}} personnes). « Hors liste (one-click) » = personnes absentes du fichier des inscrits, inscrites en one-click depuis la base Crypto &amp; Macros ou la liste Capital. Closing = ventes / RDV, cash par call = CA / RDV.</p></div>
-<div class="card"><h3>Focus Ads Meta — rentabilité</h3><div class="kpis k5">{{META}}</div>
-<p class="note">Budget = dépense Meta sur la période d'acquisition (dashboard acquisition figé le 23/11). Inscrits, RDV et ventes = canal « Ads Meta » du tableau ci-dessus. CA en TTC. Le budget Google Ads n'est pas suivi dans le dashboard : pas de calcul de rentabilité pour ce canal.</p></div>
+<p class="note">Attribution : email du RDV ou de la vente rapproché de la liste des inscrits, puis téléphone en secours ({{BYPH}} personnes). « One-click » = personnes absentes du fichier des inscrits, inscrites en one-click depuis la base Crypto &amp; Macros ou la liste Capital ; ses inscrits sont l'écart avec le total définitif. Closing = ventes / RDV, cash par call = CA / RDV.</p></div>
+<div class="card"><h3>Focus publicité — rentabilité</h3><div class="tw"><table><thead><tr><th>Canal</th><th>Budget</th><th>CA attribué</th><th>ROAS</th><th>Coût / inscrit</th><th>Coût / RDV</th><th>Coût / vente</th></tr></thead><tbody>{{META}}</tbody></table></div>
+<p class="note">Budget Meta = dépense du 11/11 au 22/11 (dashboard acquisition figé le 23/11) ; budget Google Ads communiqué par l'équipe. Inscrits, RDV et ventes = canal correspondant du tableau ci-dessus. CA en TTC.</p></div>
 <div class="card"><h3>Répartition du CA par canal</h3>{{CABARS}}</div></section>
 
 <div class="part">Partie 3<b>Sales</b></div>
@@ -85,12 +85,9 @@ tr.hi td{background:#e6f0ff}
 
 <section><h2>6 · Répartition par produit</h2><div class="card"><div class="tw"><table><thead><tr><th>Offre</th><th>Prix</th><th>Ventes</th><th>% ventes</th><th>CA</th><th>% CA</th></tr></thead><tbody>{{PROD}}</tbody></table></div></div></section>
 
-<section><h2>7 · Répartition des paiements</h2><div class="card"><div class="tw"><table><thead><tr><th>Moyen de paiement</th><th>Ventes</th><th>%</th><th>CA</th><th>% CA</th></tr></thead><tbody>{{PAY}}</tbody></table></div>
-<p class="note">Le fichier des ventes ne précise pas l'échéancier (comptant ou en plusieurs fois).</p></div></section>
-
-<section><h2>8 · Performance par closer</h2><div class="card"><div class="tw"><table><thead><tr><th>Closer</th><th>RDV</th><th>Ventes</th><th>Closing</th><th>CA</th><th>Panier moyen</th><th>Cash / call</th></tr></thead><tbody>{{CLOS}}</tbody></table></div>
+<section><h2>7 · Performance par closer</h2><div class="card"><div class="tw"><table><thead><tr><th>Closer</th><th>RDV</th><th>Ventes</th><th>Closing</th><th>CA</th><th>Panier moyen</th><th>Cash / call</th></tr></thead><tbody>{{CLOS}}</tbody></table></div>
 <p class="note">RDV = personnes uniques réservées dans l'agenda du closer (une personne passée chez deux closers compte chez les deux). Ventes = colonne « Sales » du fichier des ventes. Classement par CA.</p></div></section>
 
-<section><h2>9 · Qualité des leads — cash par call selon les réponses Calendly</h2><div class="card"><h3>Où en êtes-vous aujourd'hui dans vos investissements ?</h3><div class="tw"><table><thead><tr><th>Réponse</th><th>RDV</th><th>% RDV</th><th>Ventes</th><th>Closing</th><th>CA</th><th>Cash / call</th></tr></thead><tbody>{{QROWS}}</tbody></table></div>
+<section><h2>8 · Qualité des leads — cash par call selon les réponses Calendly</h2><div class="card"><h3>Où en êtes-vous aujourd'hui dans vos investissements ?</h3><div class="tw"><table><thead><tr><th>Réponse</th><th>RDV</th><th>% RDV</th><th>Ventes</th><th>Closing</th><th>CA</th><th>Cash / call</th></tr></thead><tbody>{{QROWS}}</tbody></table></div>
 <p class="note">Réponse du formulaire de prise de RDV (première réservation de chaque personne). {{NQ}} personnes sans réponse exploitable ne sont pas comptées. En surligné : la réponse au meilleur cash par call.</p></div></section>
 </main><script src="/nav.js"></script></body></html>

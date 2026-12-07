@@ -6,11 +6,12 @@ def n(x): return f"{round(x):,}".replace(',',NB)
 def eur(x): return n(x)+' €'
 def pct(a,b,d=1): return (f"{a/b*100:.{d}f}".replace('.',',')+' %') if b else '—'
 def e2(x): return f"{x:.2f}".replace('.',',')+' €'
-COL={'Ads Meta':'#056cf2','Liste Saturnin':'#0d9488','Google Ads':'#dc2626','Ataraxia':'#7c3aed','Autres / non tracké':'#94a3b8','Hors liste':'#cbd5e1'}
-HL='Hors liste (one-click)'
-INS=R['inscrits']; P=R['rdv_persons']; V=R['ventes']; CA=R['ca']; BK=R['rdv_bookings']
-META=115576.19
+COL={'One-click':'#d97706','Ads Meta':'#056cf2','Liste Saturnin':'#0d9488','Google Ads':'#dc2626','Ataraxia':'#7c3aed','Autres / non tracké':'#94a3b8','Hors liste':'#cbd5e1'}
+HL='One-click (Crypto & Macros + Capital)'
+INS_F=R['inscrits']; INS=5866; OC=INS-INS_F; P=R['rdv_persons']; V=R['ventes']; CA=R['ca']; BK=R['rdv_bookings']
+META=115576.19; GADS=9500
 tab={t['canal']:t for t in R['tab']}
+tab['Hors liste']['ins']=OC
 def kpi(l,v,note='',hot=False,sm=False):
     return f'<div class="kpi{" hot" if hot else ""}"><div class="k-lbl">{l}</div><div class="k-val{" sm" if sm else ""}">{v}</div><div class="k-note">{note}</div></div>'
 def bars(items,fmt):
@@ -18,13 +19,13 @@ def bars(items,fmt):
     return ''.join(f'<div class="bar"><span class="bl">{html.escape(k)}</span><span class="bt"><i style="width:{v/m*100:.1f}%;background:{c}"></i></span><span class="bv">{fmt(v)} <em>· {pct(v,tot)}</em></span></div>' for k,v,c in items)
 lab=lambda k: HL if k=='Hors liste' else k
 
-syn=''.join([kpi('Inscrits',n(INS),'fichier des inscrits, hors one-click'),kpi('Personnes en RDV',n(P),f'{n(BK)} réservations Calendly'),
- kpi('Taux de RDV / inscrits',pct(P,INS),f"{n(R['rdv_inscrits'])} inscrits ont pris RDV"),kpi('Ventes',n(V),'offres du Sommet'),
+syn=''.join([kpi('Inscrits',n(INS),f'dont {n(OC)} en one-click'),kpi('Personnes en RDV',n(P),f'{n(BK)} réservations Calendly'),
+ kpi('Taux de RDV / inscrits',pct(P,INS),f"{n(R['rdv_inscrits'])} inscrits ont pris RDV"),kpi('Ventes',n(V)),
  kpi('CA total',eur(CA),'montants TTC',hot=True),kpi('Taux de closing',pct(V,P),f'{V} ventes / {n(P)} personnes'),
  kpi('Cash par call',eur(CA/P),'CA / personnes en RDV',hot=True),kpi('Panier moyen',eur(CA/V),'CA / ventes')])
 
 order=['Ads Meta','Liste Saturnin','Google Ads','Ataraxia','Autres / non tracké']
-ins_bars=bars([(k,tab[k]['ins'],COL[k]) for k in order],n)
+ins_bars=bars(sorted([(k,tab[k]['ins'],COL[k]) for k in order]+[(HL,OC,'#d97706')],key=lambda x:-x[1]),n)
 
 lives=[('J1 · dim. 22 nov.',1054,'21h09',None),('J2 · lun. 23 nov.',763,'21h10',1054),('J3 · mar. 24 nov.',757,'21h26',763)]
 aud=''.join(f'<tr><td>{l}</td><td>{n(p)}</td><td>{h}</td><td>{pct(p,INS)}</td><td>{pct(p,prev) if prev else "—"}</td></tr>' for l,p,h,prev in lives)
@@ -39,14 +40,16 @@ pd_=R['pday']; p3=sum(pd_.get(k,0) for _,k in days)
 
 def crow(k,t,cls=''):
     i,r,vv,c=t['ins'],t['rdv'],t['ventes'],t['ca']
-    return f'<tr{cls}><td>{lab(k)}</td><td>{n(i) if i else "—"}</td><td>{n(r)}</td><td>{pct(r,i) if i else "—"}</td><td>{vv}</td><td>{pct(vv,r)}</td><td>{eur(c)}</td><td>{eur(c/r) if r else "—"}</td><td>{eur(c/vv) if vv else "—"}</td></tr>'
+    return f'<tr{cls}><td>{lab(k)}</td><td>{n(i)}</td><td>{n(r)}</td><td>{pct(r,i)}</td><td>{vv}</td><td>{pct(vv,r)}</td><td>{eur(c)}</td><td>{eur(c/r) if r else "—"}</td><td>{eur(c/vv) if vv else "—"}</td></tr>'
 ctab=''.join(crow(k,tab[k]) for k in order+['Hors liste'])
 ctab+=f'<tr class="tot"><td>Total</td><td>{n(INS)}</td><td>{n(P)}</td><td>{pct(P,INS)}</td><td>{V}</td><td>{pct(V,P)}</td><td>{eur(CA)}</td><td>{eur(CA/P)}</td><td>{eur(CA/V)}</td></tr>'
-m=tab['Ads Meta']
-meta=''.join([kpi('Budget Meta',eur(META),'11/11 → 22/11',sm=True),kpi('ROAS',f"{m['ca']/META:.2f}".replace('.',',')+' ×',f"{eur(m['ca'])} de CA attribué",sm=True),
- kpi('Coût par inscrit',e2(META/m['ins']),f"{n(m['ins'])} inscrits Meta",sm=True),kpi('Coût par RDV',eur(META/m['rdv']),f"{m['rdv']} personnes en RDV",sm=True),
- kpi('Coût par vente',eur(META/m['ventes']),f"{m['ventes']} ventes",sm=True)])
-ca_items=sorted([(lab(k),tab[k]['ca'],COL[k]) for k in order+['Hors liste'] if tab[k]['ca']>0],key=lambda x:-x[1])
+def adrow(lbl,b,t):
+    return f"<tr><td>{lbl}</td><td>{eur(b)}</td><td>{eur(t['ca'])}</td><td>{t['ca']/b:.2f}".replace('.',',')+f" ×</td><td>{e2(b/t['ins'])}</td><td>{eur(b/t['rdv'])}</td><td>{eur(b/t['ventes'])}</td></tr>"
+meta=adrow('Ads Meta',META,tab['Ads Meta'])+adrow('Google Ads',GADS,tab['Google Ads'])
+m=tab['Ads Meta']; g=tab['Google Ads']
+tot=dict(ca=m['ca']+g['ca'],ins=m['ins']+g['ins'],rdv=m['rdv']+g['rdv'],ventes=m['ventes']+g['ventes'])
+meta+=adrow('Total publicité',META+GADS,tot).replace('<tr>','<tr class="tot">',1)
+ca_items=sorted([(lab(k),tab[k]['ca'],COL.get(k,'#d97706') if k!='Hors liste' else '#d97706') for k in order+['Hors liste'] if tab[k]['ca']>0],key=lambda x:-x[1])
 ca_bars=bars(ca_items,eur)
 
 ns=R['nosale']; nsn=R['nosale_n']
@@ -67,7 +70,7 @@ for k,vv in dict(SYN=syn,INSBARS=ins_bars,AUD=aud,RDVROWS=rows,CTAB=ctab,META=me
   V=str(V),CA=eur(CA),CLOSING=pct(V,P),CPC=eur(CA/P),PANIER=eur(CA/V),
   P1=n(pd_['2026-11-22']),P2=n(pd_['2026-11-23']),P3=n(pd_['2026-11-24']),PAFTER=n(P-p3),
   NSN=n(nsn),NSP=n(ns.get('RDV passé',0)),NSA=n(ns.get('Annulé',0)),NSV=n(ns.get('À venir',0)),CANCEL=n(R['rdv_cancel']),NQ=str(nq),
-  CBPCT=pct([p for p in R['pay'] if p['Paiement']=='Carte bancaire'][0]['n'],V),HLCA=eur(tab['Hors liste']['ca']),HLV=str(tab['Hors liste']['ventes'])).items():
+  HLCA=eur(tab['Hors liste']['ca']),HLV=str(tab['Hors liste']['ventes'])).items():
     tpl=tpl.replace('{{'+k+'}}',vv)
 assert '{{' not in tpl, tpl[tpl.index('{{'):tpl.index('{{')+30]
 open(OUT,'w').write(tpl); print('ok',OUT)
