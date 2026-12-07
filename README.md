@@ -23,3 +23,8 @@ Page statique générée par `tools/live-report/` (un onglet par soirée). Dépo
 `python3 clusters.py && python3 build.py ../../live/index.html` (J1). Jours suivants : un dossier par jour avec un `day.json`
 (jour, date, heure de début, inscrits, valeurs J1), puis `python3 build_day.py ../../live/index.html <dossier jour> <dossier J1>`.
 Les données brutes ne sont pas versionnées.
+
+## Bilan du challenge (`/bilan/`)
+Page statique générée par `tools/bilan/`. Déposer dans `tools/bilan/data/` : `inscrits.csv` (export du Sheet), `ventes.xlsx`
+(onglet « Clients CRY Challenge ») et `ev/event-data-*.csv` (export Calendly), puis :
+`python3 analyse.py && python3 build_bilan.py ../../bilan/index.html`. Budget Meta et pics d'audience sont saisis dans `build_bilan.py`.

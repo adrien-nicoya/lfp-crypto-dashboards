@@ -17,6 +17,11 @@
       "source": "/live",
       "destination": "/live/",
       "permanent": false
+    },
+    {
+      "source": "/bilan",
+      "destination": "/bilan/",
+      "permanent": false
     }
   ]
 }
